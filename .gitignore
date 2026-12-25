@@ -1,0 +1,10 @@
+.DS_Store
+*.key
+*.pem
+*.env
+config*.xml
+raw/
+screenlog*
+*.bak
+*raw*
+Screenshot*

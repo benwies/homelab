@@ -1,0 +1,21 @@
+# Homelab
+
+My home network, built to learn security by running it myself: an OPNsense firewall and a Cisco Catalyst 2960 with separate VLANs.
+
+![My homelab](images/homelab-setup.jpg)
+
+## Network
+
+```mermaid
+graph TD
+    NET[Internet] --> RTR[Home router]
+    RTR --> SW1[TP-Link switch]
+    SW1 --> FW[OPNsense firewall]
+    FW -->|VLAN trunk, firewall routes between VLANs| SW[Cisco Catalyst 2960]
+    SW --> MAIN[10 MAIN]
+    SW --> LAB[20 LAB]
+    SW --> TOR[30 TOR]
+    SW --> ADMIN[99 ADMIN]
+    MAIN --> SW2[TP-Link switch]
+    SW2 --> PC[PC]
+```
