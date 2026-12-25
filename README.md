@@ -1,5 +1,7 @@
 # Homelab
 
+A long term project: running since February 2026, and I keep working on it.
+
 My home network, built to learn security by running it myself: an OPNsense firewall and a Cisco Catalyst 2960 with separate VLANs.
 
 ![My homelab](images/homelab-setup.jpg)
