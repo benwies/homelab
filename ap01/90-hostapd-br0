@@ -1,0 +1,4 @@
+#!/bin/sh
+if [ "$1" = "br0" ] && [ "$2" = "up" ]; then
+    systemctl restart hostapd
+fi

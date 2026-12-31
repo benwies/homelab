@@ -17,7 +17,18 @@ graph TD
     SW --> MAIN[10 MAIN]
     SW --> LAB[20 LAB]
     SW --> TOR[30 TOR]
+    SW --> WLAN[40 WLAN]
+    SW --> GUEST[50 GUEST]
     SW --> ADMIN[99 ADMIN]
     MAIN --> SW2[TP-Link switch]
     SW2 --> PC[PC]
 ```
+
+## What's inside
+
+| Area | What I did |
+| ---- | ---------- |
+| [Switch](switch/) | Cisco Catalyst 2960 with VLANs and trunks |
+| [Access point](ap01/) | Raspberry Pi with private and guest WLAN |
+
+Network names, keys and passwords are removed or replaced.
