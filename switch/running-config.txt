@@ -1,0 +1,82 @@
+! Cisco Catalyst 2960, sanitized and condensed (identical ports grouped)
+version 12.2
+no service pad
+service timestamps debug uptime
+service timestamps log uptime
+no service password-encryption
+!
+hostname Switch
+!
+enable secret 5 <removed>
+!
+no aaa new-model
+ip subnet-zero
+no ip domain-lookup
+no file verify auto
+spanning-tree mode pvst
+spanning-tree extend system-id
+vlan internal allocation policy ascending
+!
+! LAB
+interface range FastEthernet0/1 - 12
+ switchport access vlan 20
+ switchport mode access
+ spanning-tree portfast
+!
+! TOR
+interface range FastEthernet0/13 - 24
+ switchport access vlan 30
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/25
+ description AP_PI_TRUNK
+ switchport access vlan 40
+ switchport trunk native vlan 40
+ switchport trunk allowed vlan 40,50
+ switchport mode trunk
+ spanning-tree portfast
+!
+! Unused
+interface range FastEthernet0/26 - 36
+ switchport mode access
+!
+! ADMIN
+interface range FastEthernet0/37 - 47
+ switchport access vlan 99
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/48
+ description ADMIN_ACCESS
+ switchport access vlan 99
+ switchport mode access
+ spanning-tree portfast
+!
+! Uplink to firewall
+interface GigabitEthernet0/1
+ switchport trunk allowed vlan 10,20,30,40,50,99
+ switchport mode trunk
+ spanning-tree portfast trunk
+!
+! MAIN
+interface GigabitEthernet0/2
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+!
+interface Vlan1
+ ip address dhcp
+ no ip route-cache
+!
+no ip http server
+!
+line con 0
+line vty 0 4
+ no login
+ transport input none
+line vty 5 15
+ no login
+ transport input none
+!
+end
